@@ -5,14 +5,10 @@ from datetime import date
 
 from app.core.database import SessionLocal
 from app.dbmodels import db_lm_gasto, db_lm_ingreso, db_lm_tipo_gasto
+from app.core.database import get_db
 
 router = APIRouter()
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
+
 
 # --- ENDPOINTS DE GASTOS ---
 

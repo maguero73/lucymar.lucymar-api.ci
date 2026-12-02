@@ -8,6 +8,7 @@ from datetime import datetime
 from app.dbmodels import db_lm_ingreso
 from typing import List
 import pytz
+from app.core.database import get_db
 
 argentina = pytz.timezone("America/Argentina/Buenos_Aires")
 fecha_creacion = datetime.now(argentina)
@@ -15,13 +16,6 @@ fecha_creacion = datetime.now(argentina)
 print(f"Fecha creación generada: {fecha_creacion}")   # DEBUG
 
 router = APIRouter()
-
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
 
 # ----- MODELO DE ENTRADA -----

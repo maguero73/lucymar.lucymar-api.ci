@@ -10,7 +10,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 #from app.endpoints import titulares
 #from app.endpoints import tipo_gasto
-from app.routers import gasto_router, ingreso_router, auth_router, consolidado_gastos, consolidado_ingresos, titulares_router, tipos_gasto_router, tipos_ingreso_router, reportes_negocio, version_router 
+from app.routers import gasto_router, ingreso_router, auth_router, consolidado_gastos, consolidado_ingresos, titulares_router, tipos_gasto_router, tipos_ingreso_router, reportes_negocio, version_router, consolidado_balance 
 #from app.endpoints import tipo_ingreso
 from app.middlewares.audit_middleware_auth import JWTMiddleware
 
@@ -25,9 +25,6 @@ from app.routers import auth_router #prueba_mariano
 
 
 app= FastAPI(title="Backend-FastAPI")
-
-
-
 
 bearer_scheme = HTTPBearer()
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/login")
@@ -47,6 +44,9 @@ app.include_router(consolidado_gastos.router, tags=["Gastos"])#dependencies=[Dep
 app.include_router(ingreso_router.router, tags=["Ingresos"])#dependencies=[Depends(bearer_scheme)])
 app.include_router(tipos_ingreso_router.router, tags=["Ingresos"])#dependencies=[Depends(bearer_scheme)])
 app.include_router(consolidado_ingresos.router, tags=["Ingresos"])#dependencies=[Depends(bearer_scheme)])
+
+# --- Balance General / Flujo Neto ---
+app.include_router(consolidado_balance.router, tags=["Balance"])
 
 # --- Reportes ---
 app.include_router(reportes_negocio.router, tags=["Reportes"])#dependencies=[Depends(bearer_scheme)])

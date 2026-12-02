@@ -15,3 +15,9 @@ def get_tipos_ingreso(session:Session, offset:int = 0, limit: int = 1000):
     return query
 
 #-------------------------------------------------------------------------------------
+def get_descripcion_tipo(session: Session, codigo: int) -> str:
+    tipo = session.query(DBLMTipoIngreso).filter(DBLMTipoIngreso.codigo == codigo).first()
+    if tipo:
+        return tipo.descripcion
+    return "Desconocido"
+

@@ -1,7 +1,8 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
-from sqlalchemy import text
 import os
+
+
 
 #URL DE CONEXION
 #DATABASE_URL = "mariadb+mariadbconnector://root:Admin@localhost:3306/lucymar_db"
@@ -11,7 +12,7 @@ import os
 DB_HOST = os.getenv("DB_HOST", "localhost")
 DB_PORT = os.getenv("DB_PORT", "3306")
 DB_USER = os.getenv("DB_USER", "root")
-DB_PASSWORD = os.getenv("DB_PASSWORD", "Dimaria123")
+DB_PASSWORD = os.getenv("DB_PASSWORD", "Admin") #Dimaria123
 DB_NAME = os.getenv("DB_NAME", "lucymar_db")
 
 SQLALCHEMY_DATABASE_URL = (
@@ -41,7 +42,12 @@ SessionLocal =sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 DBBase = declarative_base()
 
-
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
 
 # Intentar una consulta básica
 '''

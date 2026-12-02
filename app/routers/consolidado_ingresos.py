@@ -1,22 +1,15 @@
 from fastapi import APIRouter, Depends, HTTPException
 from typing import List, Any
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 from app.core.database import SessionLocal
 from sqlalchemy import text
 from typing import Any, List
 from datetime import date, datetime
 from typing import Optional
 from app.dbmodels import db_lm_ingreso, db_lm_titular
-
+from app.core.database import get_db
 
 router = APIRouter()
-
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
 
 
@@ -27,6 +20,16 @@ class FiltroConsolidado(BaseModel):
     cod_titular: list[int]
     cod_ingreso: list[int]
     codigo_moneda: str
+
+    @field_validator("fecha_desde", "fecha_hasta", mode="before")
+    @classmethod
+    def parse_fecha(cls, v):
+        if isinstance(v, str):
+            v = v.replace("/", "-").strip()
+            return date.fromisoformat(v[:10])
+        elif isinstance(v, datetime):
+            return v.date()
+        return v
 
 
 # ---MODELO DE SALIDA ---

@@ -3,15 +3,10 @@ from sqlalchemy.orm import Session
 from app.core.database import SessionLocal
 from app.dbmodels import db_lm_titular
 from typing import List
+from app.core.database import get_db
 
 router = APIRouter()
 
-def get_db():
-    db =SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
 @router.get("/api/titulares",responses={
         200: { "model": List }})

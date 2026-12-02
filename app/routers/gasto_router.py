@@ -8,15 +8,9 @@ from datetime import datetime
 from typing import List
 from app.dbmodels import db_lm_gasto
 import pytz
+from app.core.database import get_db
 
 router = APIRouter()
-
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
 
 # --- MODELO DE ENTRADA ---

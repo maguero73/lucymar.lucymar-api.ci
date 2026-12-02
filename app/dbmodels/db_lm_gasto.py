@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, Numeric, DateTime, String, Float, func, extract
+from sqlalchemy import Column, Integer, Numeric, DateTime, Date, String, Float, func, extract
 from app.core.database import DBBase
 from datetime import datetime, timedelta, timezone, date
 from sqlalchemy.orm import Session
@@ -14,11 +14,11 @@ class DBLMGasto(DBBase):
     cod_gasto = Column(Integer)
     cod_titular = Column(Integer)   
     monto = Column(Float)
-    fecha = Column(DateTime)
-    codigo_moneda =Column(String(3))
-    tipo_cambio =Column(Float)
+    fecha = Column(Date)
+    codigo_moneda = Column(String(3))
+    tipo_cambio = Column(Float)
     detalle = Column(String(255), nullable=True)
-    fecha_creacion = Column(DateTime,nullable=False,default=lambda: datetime.now(ARG_TZ))
+    fecha_creacion = Column(Date, nullable=False, default=lambda: datetime.now(ARG_TZ).date())
 
 #-------------------------------------------------------------------
 
@@ -98,17 +98,28 @@ def get_gastos_filtrados(
     query = session.query(DBLMGasto)
 
     if fecha_desde:
+        if isinstance(fecha_desde, datetime):
+            fecha_desde = fecha_desde.date()
+        elif isinstance(fecha_desde, str):
+            fecha_desde = date.fromisoformat(fecha_desde[:10])
         query = query.filter(DBLMGasto.fecha >= fecha_desde)
     
     if fecha_hasta:
+        if isinstance(fecha_hasta, datetime):
+            fecha_hasta = fecha_hasta.date()
+        elif isinstance(fecha_hasta, str):
+            fecha_hasta = date.fromisoformat(fecha_hasta[:10])
         query = query.filter(DBLMGasto.fecha <= fecha_hasta)
 
     if cod_titular:
-        # Si es una lista, usamos IN
-        query = query.filter(DBLMGasto.cod_titular.in_(cod_titular))
+        titulares_validos = [c for c in cod_titular if c > 0]
+        if titulares_validos:
+            query = query.filter(DBLMGasto.cod_titular.in_(titulares_validos))
     
     if cod_gasto:
-        query = query.filter(DBLMGasto.cod_gasto.in_(cod_gasto))
+        gastos_validos = [c for c in cod_gasto if c > 0]
+        if gastos_validos:
+            query = query.filter(DBLMGasto.cod_gasto.in_(gastos_validos))
 
     if codigo_moneda:
         query = query.filter(DBLMGasto.codigo_moneda == codigo_moneda)

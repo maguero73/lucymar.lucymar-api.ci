@@ -6,7 +6,7 @@ from fastapi import Depends
 
 router = APIRouter()
 
-@router.post("/login")
+@router.post("/api/login")
 def login(form_data: OAuth2PasswordRequestForm = Depends()):
     if form_data.username != "mariano" or form_data.password != "1234":
         print(f"Usuario recibido: {username}, Contraseña recibida: {password}")
